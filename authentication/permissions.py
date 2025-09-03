@@ -4,23 +4,12 @@ from .enums import Role
 
 
 class RolePermission(BasePermission):
+    """
+    Base permission that allows access only to users with one or more specified roles.
+    Subclasses must define `allowed_roles`.
+    """
+
     allowed_roles: Iterable[Role]
-
-    def __init__(self, *roles: Union[Role, Iterable[Role]]) -> None:
-        flattened_roles: list[Role] = []
-
-        for role in roles:
-            if isinstance(role, Role):
-                flattened_roles.append(role)
-            elif isinstance(role, (list, tuple)):
-                for r in role:
-                    if not isinstance(r, Role):
-                        raise TypeError(f"Expected Role, got {type(r)}")
-                    flattened_roles.append(r)
-            else:
-                raise TypeError(f"Expected Role or iterable of Role, got {type(role)}")
-
-        self.allowed_roles = flattened_roles
 
     def has_permission(self, request: Any, view: Any) -> bool:
         if not request.user or not request.user.is_authenticated:
@@ -29,3 +18,15 @@ class RolePermission(BasePermission):
         user_roles = set(request.user.groups.values_list("name", flat=True))
         allowed = {role.value for role in self.allowed_roles}
         return bool(user_roles & allowed)
+
+
+class AdminPermission(RolePermission):
+    allowed_roles = [Role.ADMIN]
+
+
+class EditorPermission(RolePermission):
+    allowed_roles = [Role.EDITOR]
+
+
+class ViewerPermission(RolePermission):
+    allowed_roles = [Role.VIEWER]

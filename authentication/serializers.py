@@ -37,8 +37,6 @@ class RegisterSerializer(serializers.ModelSerializer[User]):
 class RegisterResponseSerializer(serializers.Serializer):
     username = serializers.CharField()
     email = serializers.EmailField()
-    roles = serializers.ListField(
-        child=serializers.ChoiceField(choices=[role.value for role in Role])
-    )
+    roles = serializers.ListField(child=serializers.ChoiceField(choices=Role.choices()))
     access = serializers.CharField()
     refresh = serializers.CharField()

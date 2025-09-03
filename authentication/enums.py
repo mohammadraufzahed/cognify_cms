@@ -8,4 +8,4 @@ class Role(Enum):
 
     @classmethod
     def choices(cls):
-        return [(role.value, role.value) for role in cls]
+        return [role.value for role in cls]
