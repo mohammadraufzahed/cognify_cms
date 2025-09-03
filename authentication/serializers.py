@@ -32,3 +32,13 @@ class RegisterSerializer(serializers.ModelSerializer[User]):
         user.groups.add(default_group)
 
         return user
+
+
+class RegisterResponseSerializer(serializers.Serializer):
+    username = serializers.CharField()
+    email = serializers.EmailField()
+    roles = serializers.ListField(
+        child=serializers.ChoiceField(choices=[role.value for role in Role])
+    )
+    access = serializers.CharField()
+    refresh = serializers.CharField()
