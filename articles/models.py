@@ -32,7 +32,7 @@ class Article(models.Model):
         User,
         blank=True,
         related_name="assigned_articles",
-        limit_choices_to={"group__name": Role.EDITOR},
+        limit_choices_to={"groups__name": Role.EDITOR},
     )
 
     def publish(self):
