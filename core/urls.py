@@ -24,6 +24,7 @@ urlpatterns = [
     # Apps
     path("api/auth/", include("authentication.urls")),
     path("api/users/", include("users.urls")),
+    path("api/articles/", include("articles.urls")),
     # OpenAPI v3
     path("docs/schema/", SpectacularAPIView.as_view(), name="schema"),
     path(

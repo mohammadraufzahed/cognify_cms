@@ -1,4 +1,4 @@
-from typing import Any, Iterable, Union
+from typing import Any, Iterable
 from rest_framework.permissions import BasePermission
 from .enums import Role
 

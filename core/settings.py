@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     "drf_spectacular_sidecar",
     "authentication",
     "users",
+    "articles",
 ]
 
 MIDDLEWARE = [
